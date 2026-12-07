@@ -180,38 +180,33 @@ footer {
 }
 </style>
 
+
 <style>
-:root{--primary:#84976c;--dark:#304b37;--cream:#f7f5ed;--accent:#b86d32}
-body{color:#29382c;line-height:1.7;background:radial-gradient(ellipse at top right,#e7ebdc,transparent 45%),var(--cream)}
-header{background:#faf9f2ed;backdrop-filter:blur(18px);border-bottom:1px solid #dce1d3;padding:19px 7%;gap:20px}
-.logo{font-family:Georgia,"Noto Serif TC",serif;letter-spacing:2px;font-size:25px}
-.logo:after{content:"KUO'S POMELO";display:block;font:10px Arial;letter-spacing:4px;color:#74836a}
-nav{gap:8px 22px}nav a{font-size:14px;padding:6px 0;border-bottom:2px solid transparent}nav a:hover{border-color:var(--primary)}
-.hero{position:relative;overflow:hidden;min-height:610px;align-items:flex-start;text-align:left;padding:70px 8%;background:radial-gradient(circle at 78% 40%,#b4c18b44,transparent 45%),linear-gradient(115deg,#203b2c,#526c43);isolation:isolate}
-.hero:after{content:"";position:absolute;z-index:-1;right:5%;top:8%;width:46%;height:84%;background:url('pomelo-art.svg') center/contain no-repeat;opacity:.96}
-.hero h1{max-width:55%;font-family:Georgia,"Noto Serif TC",serif;font-weight:700;line-height:1.25;letter-spacing:5px;margin:22px 0;font-size:clamp(38px,5.4vw,76px)}
-.hero p{max-width:48%;letter-spacing:2px;color:#e4e9d7}.hero p:first-child{font-size:12px;letter-spacing:4px;text-transform:uppercase}
-button{border-radius:8px;font-weight:700;letter-spacing:.5px;box-shadow:0 5px 12px #304b3715}button:hover{background:#526c43;box-shadow:0 8px 20px #304b3726}button:focus-visible,nav a:focus-visible{outline:3px solid #bd9656;outline-offset:4px}
-.hero button{margin-top:22px;padding:17px 30px;background:#f4edce}
-.panel{border:1px solid #e2e5d9;border-radius:18px;padding:42px;box-shadow:0 20px 65px #304b3710;margin:64px auto;animation:rise .4s ease-out}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.panel h2{font-family:Georgia,"Noto Serif TC",serif;font-size:30px;line-height:1.35;margin:0 0 24px}.panel h2:before{content:"KUO'S POMELO / MEMBER SERVICE";display:block;font:10px Arial;letter-spacing:2px;color:#81906f;margin-bottom:12px}
-.panel p{margin:14px 0}.panel:not(.product):not(.wide)>p{padding:12px 15px;background:#f7f8f3;border-radius:8px}
-label{font-size:13px;color:#52634b;margin-top:19px}input{background:#fafbf7;border-color:#dce2d5;padding:15px;border-radius:8px}input:focus{outline:2px solid #9aab83;outline-offset:1px}
-form button{margin-top:28px}.actions{gap:12px}.secondary{background:#6e7869}.danger{background:#a84e45}.danger:hover{background:#873c35}
-.message{border-left:3px solid #7c9a66}.error{border-left-color:#b94a48}
-.wide{max-width:1200px;width:92%;border-top:5px solid #84976c}.wide h2:before{content:"ADMINISTRATION / MEMBER DIRECTORY"}.wide>p:nth-of-type(2){display:inline-block;background:#e9efdf;padding:14px 24px;border-radius:10px;font-weight:bold;color:#304b37}
-.table-wrap{border:1px solid #e1e5da;border-radius:10px;margin-top:24px}table{margin:0;font-size:14px}th{background:#e9eee3;color:#304b37;font-size:12px;letter-spacing:1px}td{border-color:#edf0e8}tbody tr:nth-child(even){background:#fafbf8}tbody tr:hover{background:#f0f4e9}
-.product{max-width:920px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px 32px;text-align:left}.product h2:first-child{grid-column:1/-1;text-align:center}.product-icon{grid-column:1;grid-row:2/7;font-size:0;min-height:280px;background:#e9eddb url('pomelo-art.svg') center/contain no-repeat;border-radius:14px}.product h2:not(:first-child),.product p,.product .price,.product button{grid-column:2}.product .price{font-family:Georgia,serif}.product button{justify-self:start}
-footer{background:#233c2d;color:#dce6d3;padding:46px 20px;font-size:13px;letter-spacing:1px}
-@media(max-width:700px){header{padding:15px 5%}nav{gap:8px 14px}.hero{min-height:680px;justify-content:flex-start;padding:45px 6%}.hero h1,.hero p{max-width:100%}.hero:after{top:auto;bottom:0;right:8%;width:84%;height:44%}.hero button{margin-top:8px}.panel{margin:30px 12px;padding:24px}.wide{width:auto}.product{display:block;text-align:center}.product-icon{min-height:230px}.product button{margin-top:10px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root{--primary:#76815d;--dark:#3d5036;--cream:#faf9f4;--accent:#a56435}
+body{background:var(--cream);color:#34382e;line-height:1.75;animation:none}
+header{position:relative;background:#fff;padding:24px 7%;border-bottom:1px solid #e0dfd5;box-shadow:none;gap:16px}
+.logo{font-family:"Microsoft JhengHei",serif;font-size:25px;letter-spacing:2px}
+nav{gap:10px 25px}nav a{font-size:15px;font-weight:500;padding:4px 0}nav a:hover{text-decoration:underline;color:var(--dark)}
+.hero{min-height:480px;display:grid;grid-template-columns:1fr 1fr;align-content:center;align-items:center;gap:32px;background:#eeeee2;color:#343e2c;padding:60px 9%;text-align:left}
+.hero h1{font-size:clamp(32px,4vw,54px);line-height:1.35;letter-spacing:3px;margin:12px 0 18px;font-weight:700}
+.hero p{margin:0 0 16px}.hero .eyebrow{font-size:13px;letter-spacing:2px;color:#697353}
+.hero-art{width:100%;max-height:360px;object-fit:contain}
+.hero button{background:var(--dark);color:#fff;margin-top:10px;font-weight:500}
+button{border-radius:4px;box-shadow:none;font-weight:500;transition:background .15s}button:hover{transform:none;background:#596b49;box-shadow:none}
+.panel{border:1px solid #e0dfd5;border-radius:5px;box-shadow:none;padding:32px;margin:48px auto}
+h2{font-size:27px;letter-spacing:1px}label{font-size:14px;font-weight:500}input{border-radius:4px;background:white;border-color:#d6d8cc}input:focus{outline:2px solid #8b9977}
+.actions{gap:10px}.secondary{background:#72766d}.danger{background:#a24c42}.danger:hover{background:#843d35}
+.message{border-radius:3px}.wide{width:92%;max-width:1150px}.wide>p:nth-of-type(2){font-weight:700;color:var(--dark)}
+.table-wrap{border:1px solid #dedfd5}table{margin:0}th{background:#efefe7;color:#384331}td{font-size:14px}tbody tr:hover{background:#f7f7f0}
+.product{max-width:980px;background:transparent;border:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;text-align:left;align-items:center}.product h2:first-child{grid-column:1/-1;border-bottom:1px solid #d8d9ce;padding-bottom:14px;margin:0 0 12px}.product-icon{font-size:0;grid-row:2/7;min-height:260px;background:#eeeee2 url('pomelo-art.svg') center/contain no-repeat}.product h2:not(:first-child),.product p,.product .price,.product button{grid-column:2;margin:0}.product button{justify-self:start}.price{font-size:25px;font-weight:500}
+footer{margin-top:40px;background:#424c38;color:#f5f4e9;padding:28px;font-size:13px}footer p{margin:4px}
+@media(max-width:700px){header{padding:16px 5%}nav{gap:8px 14px}.hero{grid-template-columns:1fr;padding:35px 6%;gap:20px}.hero-art{max-height:230px}.panel{margin:24px 12px;padding:22px}.wide{width:auto}.product{display:block}.product-icon{margin:15px 0;min-height:220px}.product button{margin-top:15px}}
 </style>
 </head>
 <body>
 
 <header>
-    <div class="logo">郭媽媽文旦.</div>
+    <div class="logo">郭媽媽文旦</div>
     <nav id="nav"></nav>
 </header>
 
@@ -326,19 +321,21 @@ function notify(text, error = true) {
 function home() {
     render(`
         <section class="hero">
-            <p>2026 萬潤創新競賽作品</p>
-            <h1>匠心栽種．老欉精神</h1>
-            <p>郭媽媽文旦｜品質與自然的結晶</p>
-            <button onclick="memberEntry()">
-                進入會員服務中心
-            </button>
+            <div>
+                <p class="eyebrow">郭媽媽文旦・2026</p>
+                <h1>好好種一顆文旦。</h1>
+                <p>老欉文旦，草生栽培。<br>把當季的好味道帶回家。</p>
+                <button onclick="memberEntry()">會員中心</button>
+                <button class="secondary" onclick="products()">看看文旦</button>
+            </div>
+            <img class="hero-art" src="pomelo-art.svg" alt="文旦插畫">
         </section>
 
         <section class="panel product">
             <h2>本季精選</h2>
             <div class="product-icon">🍐</div>
             <h2>老欉特選文旦</h2>
-            <p>YOLO 技術監控與草生栽培</p>
+            <p>以草生栽培搭配智慧農業技術，照顧每一顆文旦。</p>
             <div class="price">NT$ 880</div>
             <button onclick="products()">查看詳細資訊</button>
         </section>
