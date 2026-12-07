@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>郭媽媽文旦 | 會員管理系統</title>
+<style>
+:root {
+    --primary: #8DA47E;
+    --dark: #6D825E;
+    --cream: #FCFAF2;
+    --accent: #F26522;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background: var(--cream);
+    font-family: "Microsoft JhengHei", sans-serif;
+    color: #333;
+    animation: fadeIn .7s ease;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+header {
+    background: white;
+    padding: 20px 8%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 15px #0000000a;
+}
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--dark);
+}
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+nav a {
+    color: #444;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+nav a:hover { color: var(--primary); }
+.hero {
+    min-height: 520px;
+    background: linear-gradient(135deg,#344c36bb,#82976cbb),
+                url('yuzu-tree.jpg') center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+.hero h1 {
+    font-size: clamp(32px,6vw,60px);
+    letter-spacing: 5px;
+}
+button {
+    border: none;
+    border-radius: 25px;
+    background: var(--dark);
+    color: white;
+    padding: 13px 24px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .25s;
+}
+button:hover {
+    background: var(--primary);
+    transform: translateY(-2px);
+}
+.hero button {
+    background: white;
+    color: var(--dark);
+    font-weight: bold;
+}
+.panel {
+    max-width: 550px;
+    margin: 45px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 15px 40px #0000000c;
+}
+.wide { max-width: 1100px; }
+h2 { color: var(--dark); }
+label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: bold;
+}
+input {
+    width: 100%;
+    border: 1px solid #ddd;
+    padding: 13px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+input:focus {
+    outline: 2px solid var(--primary);
+}
+form button {
+    margin-top: 20px;
+    width: 100%;
+}
+.danger { background: #b94a48; }
+.secondary { background: #666; }
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+.message {
+    padding: 12px;
+    margin-bottom: 15px;
+    background: #eaf3e5;
+    border-radius: 8px;
+    color: #365b30;
+}
+.error {
+    background: #fdeaea;
+    color: #b42318;
+}
+.table-wrap { overflow-x: auto; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+    white-space: nowrap;
+}
+th {
+    background: var(--dark);
+    color: white;
+}
+td button {
+    padding: 8px 15px;
+    margin: 3px;
+}
+.product {
+    text-align: center;
+    padding: 30px;
+}
+.product-icon { font-size: 90px; }
+.price {
+    color: var(--accent);
+    font-size: 30px;
+    font-weight: bold;
+}
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 35px;
+    margin-top: 60px;
+}
+@media(max-width:600px) {
+    .panel { margin: 20px 12px; padding: 22px; }
+    header { gap: 15px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">郭媽媽文旦.</div>
+    <nav id="nav"></nav>
+</header>
+
+<main id="app"></main>
+
+<footer>
+    <p>© 2026 郭媽媽文旦</p>
+    <p>會員管理系統｜郭承凱</p>
+</footer>
+
+<script>
+// 管理者預設帳號與密碼
+const ADMIN = "114021222";
+const DB = "pomelo_members_v1";
+
+// 初始化兩筆預設會員
+if (localStorage.getItem(DB) === null) {
+    localStorage.setItem(DB, JSON.stringify([
+        {
+            id: "member1",
+            account: "linyu_0823",
+            name: "林冠宇",
+            password: "3280_uynil",
+            phone: "0912-345-678"
+        },
+        {
+            id: "member2",
+            account: "yijun_0823",
+            name: "陳怡君",
+            password: "3280_uynil",
+            phone: "0923-456-789"
+        }
+    ]));
+}
+
+const app = document.getElementById("app");
+const nav = document.getElementById("nav");
+
+let session = JSON.parse(
+    sessionStorage.getItem("pomelo_session") || "null"
+);
+
+function members() {
+    return JSON.parse(localStorage.getItem(DB));
+}
+
+function save(data) {
+    localStorage.setItem(DB, JSON.stringify(data));
+}
+
+function setSession(value) {
+    session = value;
+    if (value) {
+        sessionStorage.setItem(
+            "pomelo_session", JSON.stringify(value)
+        );
+    } else {
+        sessionStorage.removeItem("pomelo_session");
+    }
+}
+
+// 避免使用者輸入被當成 HTML 執行
+function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c =>
+        ({
+            "&":"&amp;", "<":"&lt;", ">":"&gt;",
+            '"':"&quot;", "'":"&#39;"
+        })[c]
+    );
+}
+
+function menu() {
+    nav.innerHTML = `
+        <a onclick="home()">首頁</a>
+        <a onclick="products()">產品介紹</a>
+    `;
+
+    if (!session) {
+        nav.innerHTML += `
+            <a onclick="login()">會員登入</a>
+            <a onclick="register()">會員註冊</a>
+            <a onclick="login(true)">管理者登入</a>
+        `;
+    } else {
+        nav.innerHTML += session.role === "admin"
+            ? '<a onclick="adminPage()">管理後台</a>'
+            : '<a onclick="profile()">會員中心</a>';
+
+        nav.innerHTML += '<a onclick="logout()">登出</a>';
+    }
+}
+
+function render(html) {
+    menu();
+    app.innerHTML = html;
+    window.scrollTo(0,0);
+}
+
+function message(text, error = false) {
+    return text
+        ? `<div class="message ${error ? "error" : ""}">
+               ${esc(text)}
+           </div>`
+        : "";
+}
+
+function notify(text, error = true) {
+    const box = document.getElementById("notice");
+    box.innerHTML = message(text, error);
+}
+
+function home() {
+    render(`
+        <section class="hero">
+            <p>2026 萬潤創新競賽作品</p>
+            <h1>匠心栽種．老欉精神</h1>
+            <p>郭媽媽文旦｜品質與自然的結晶</p>
+            <button onclick="memberEntry()">
+                進入會員服務中心
+            </button>
+        </section>
+
+        <section class="panel product">
+            <h2>本季精選</h2>
+            <div class="product-icon">🍐</div>
+            <h2>老欉特選文旦</h2>
+            <p>YOLO 技術監控與草生栽培</p>
+            <div class="price">NT$ 880</div>
+            <button onclick="products()">查看詳細資訊</button>
+        </section>
+    `);
+}
+
+function products() {
+    render(`
+        <section class="panel product">
+            <h2>郭媽媽老欉特選文旦</h2>
+            <div class="product-icon">🍐</div>
+            <p>以草生栽培及智慧農業技術，
+               提供優質文旦。</p>
+            <div class="price">NT$ 880</div>
+            <button onclick="memberEntry()">會員服務</button>
+        </section>
+    `);
+}
+
+function memberEntry() {
+    if (!session) return login();
+    if (session.role === "admin") return adminPage();
+    profile();
+}
+
+function fields(m = {}) {
+    return `
+        <label for="account">會員帳號</label>
+        <input id="account" required
+               value="${esc(m.account)}">
+
+        <label for="name">會員姓名</label>
+        <input id="name" required
+               value="${esc(m.name)}">
+
+        <label for="password">會員密碼</label>
+        <input id="password" type="password" required
+               value="${esc(m.password)}">
+
+        <label for="phone">會員聯絡電話</label>
+        <input id="phone" type="tel" required
+               value="${esc(m.phone)}">
+    `;
+}
+
+function readFields() {
+    return {
+        account: document.getElementById("account").value.trim(),
+        name: document.getElementById("name").value.trim(),
+        password: document.getElementById("password").value,
+        phone: document.getElementById("phone").value.trim()
+    };
+}
+
+function valid(data) {
+    if (!data.account || !data.name ||
+        !data.password.trim() || !data.phone) {
+        notify("所有會員欄位皆不得空白！");
+        return false;
+    }
+    return true;
+}
+
+function duplicate(account, excludeId = null) {
+    return account === ADMIN || members().some(
+        m => m.account === account && m.id !== excludeId
+    );
+}
+
+// 1. 一般會員註冊
+function register() {
+    if (session) return memberEntry();
+
+    render(`
+        <section class="panel">
+            <h2>一般會員註冊</h2>
+            <div id="notice"></div>
+            <form id="registerForm">
+                ${fields()}
+                <button type="submit">建立會員帳號</button>
+            </form>
+        </section>
+    `);
+
+    document.getElementById("registerForm").onsubmit = e => {
+        e.preventDefault();
+        const data = readFields();
+        if (!valid(data)) return;
+
+        if (duplicate(data.account)) {
+            return notify("此帳號已被使用，請更換帳號！");
+        }
+
+        const list = members();
+        data.id = crypto.randomUUID();
+        list.push(data);
+        save(list);
+        login(false, "註冊成功！請登入會員帳號。");
+    };
+}
+
+// 2、5. 一般會員與管理者登入
+function login(isAdmin = false, msg = "") {
+    if (session) return memberEntry();
+
+    render(`
+        <section class="panel">
+            <h2>${isAdmin ? "管理者登入" : "一般會員登入"}</h2>
+            ${message(msg)}
+            <div id="notice"></div>
+
+            <form id="loginForm">
+                <label for="account">帳號</label>
+                <input id="account" required>
+
+                <label for="password">密碼</label>
+                <input id="password" type="password" required>
+
+                <button type="submit">登入</button>
+            </form>
+            <div class="actions">
+                <button onclick="login(${!isAdmin})">
+                    ${isAdmin ? "一般會員登入" : "管理者登入"}
+                </button>
+                ${!isAdmin
+                    ? '<button onclick="register()">註冊會員</button>'
+                    : ""}
+            </div>
+        </section>
+    `);
+
+    document.getElementById("loginForm").onsubmit = e => {
+        e.preventDefault();
+
+        const account =
+            document.getElementById("account").value.trim();
+        const password =
+            document.getElementById("password").value;
+
+        if (isAdmin) {
+            if (account !== ADMIN || password !== ADMIN) {
+                return notify("管理者帳號或密碼錯誤！");
+            }
+
+            setSession({ role: "admin" });
+            return adminPage();
+        }
+
+        const member = members().find(
+            m => m.account === account &&
+                 m.password === password
+        );
+
+        if (!member) {
+            return notify("會員帳號或密碼錯誤！");
+        }
+
+        setSession({ role: "member", id: member.id });
+        profile();
+    };
+}
+
+function logout() {
+    setSession(null);
+    login(false, "您已成功登出！");
+}
+
+// 顯示個人會員資料
+function profile(msg = "") {
+    if (session?.role !== "member") return login();
+
+    const member = members().find(
+        m => m.id === session.id
+    );
+
+    if (!member) return logout();
+
+    render(`
+        <section class="panel">
+            <h2>歡迎您，${esc(member.name)}</h2>
+            ${message(msg)}
+            <div id="notice"></div>
+
+            <h3>個人會員資料</h3>
+            <p>會員帳號：${esc(member.account)}</p>
+            <p>會員姓名：${esc(member.name)}</p>
+            <p>會員密碼：
+                <span id="pw">••••••••</span>
+                <button id="showPassword">顯示</button>
+            </p>
+            <p>聯絡電話：${esc(member.phone)}</p>
+
+            <div class="actions">
+                <button id="editSelf">修改個人資料</button>
+                <button class="danger" id="deleteSelf">
+                    刪除我的帳號
+                </button>
+                <button class="secondary" onclick="logout()">
+                    登出
+                </button>
+            </div>
+        </section>
+    `);
+
+    document.getElementById("showPassword").onclick = () => {
+        const pw = document.getElementById("pw");
+        pw.textContent = pw.textContent === "••••••••"
+            ? member.password : "••••••••";
+    };
+
+    document.getElementById("editSelf").onclick =
+        () => editMember(member.id);
+
+    document.getElementById("deleteSelf").onclick =
+        () => deleteMember(member.id);
+}
+
+// 3、6. 一般會員與管理者修改資料
+function editMember(id) {
+    if (!session ||
+        (session.role !== "admin" && session.id !== id)) {
+        return home();
+    }
+
+    const member = members().find(m => m.id === id);
+    if (!member) return memberEntry();
+
+    render(`
+        <section class="panel">
+            <h2>修改會員資料</h2>
+            <div id="notice"></div>
+            <form id="editForm">
+                ${fields(member)}
+                <button type="submit">儲存修改</button>
+            </form>
+            <div class="actions">
+                <button class="secondary" onclick="memberEntry()">
+                    取消
+                </button>
+            </div>
+        </section>
+    `);
+
+    document.getElementById("editForm").onsubmit = e => {
+        e.preventDefault();
+        const data = readFields();
+
+        if (!valid(data)) return;
+
+        if (duplicate(data.account, id)) {
+            return notify("此帳號已被其他會員使用，修改失敗！");
+        }
+
+        const list = members().map(m =>
+            m.id === id ? { ...data, id } : m
+        );
+
+        save(list);
+
+        if (session.role === "admin") {
+            adminPage("會員資料修改成功！");
+        } else {
+            profile("個人資料修改成功！");
+        }
+    };
+}
+
+// 4、7. 刪除會員，刪除前再次確認
+function deleteMember(id) {
+    if (!session ||
+        (session.role !== "admin" && session.id !== id)) {
+        return;
+    }
+
+    const member = members().find(m => m.id === id);
+    if (!member) return memberEntry();
+
+    if (!confirm(
+        "確定要刪除會員「" + member.name +
+        "」嗎？此操作無法復原。"
+    )) return;
+
+    save(members().filter(m => m.id !== id));
+
+    if (session.role === "member") {
+        setSession(null);
+        login(false, "您的會員帳號已成功刪除。");
+    } else {
+        adminPage("會員資料刪除成功！");
+    }
+}
+
+// 5. 管理者後台
+function adminPage(msg = "") {
+    if (session?.role !== "admin") return login(true);
+
+    render(`
+        <section class="panel wide">
+            <h2>管理者後台</h2>
+            <p>歡迎管理者登入</p>
+            ${message(msg)}
+            <p>目前會員總數：${members().length} 人</p>
+
+            <label for="search">會員關鍵字查詢</label>
+            <input id="search"
+                   placeholder="搜尋帳號、姓名或電話">
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>會員帳號</th>
+                            <th>會員姓名</th>
+                            <th>會員密碼</th>
+                            <th>聯絡電話</th>
+                            <th>管理操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="memberTable"></tbody>
+                </table>
+            </div>
+
+            <div class="actions">
+                <button class="secondary" onclick="logout()">
+                    管理者登出
+                </button>
+            </div>
+        </section>
+    `);
+
+    document.getElementById("search").oninput = e =>
+        searchMembers(e.target.value);
+
+    searchMembers("");
+}
+
+// 8. 關鍵字查詢，不包含會員密碼
+function searchMembers(keyword) {
+    if (session?.role !== "admin") return;
+
+    const key = keyword.trim().toLowerCase();
+
+    const list = members().filter(m =>
+        [m.account, m.name, m.phone].some(
+            field => field.toLowerCase().includes(key)
+        )
+    );
+
+    const table = document.getElementById("memberTable");
+
+    table.innerHTML = "";
+
+    if (list.length === 0) {
+        table.innerHTML =
+            '<tr><td colspan="5">查無符合的會員資料</td></tr>';
+        return;
+    }
+
+    list.forEach(m => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${esc(m.account)}</td>
+            <td>${esc(m.name)}</td>
+            <td>${esc(m.password)}</td>
+            <td>${esc(m.phone)}</td>
+            <td>
+                <button class="edit">修改</button>
+                <button class="danger remove">刪除</button>
+            </td>
+        `;
+
+        row.querySelector(".edit").onclick =
+            () => editMember(m.id);
+
+        row.querySelector(".remove").onclick =
+            () => deleteMember(m.id);
+
+        table.appendChild(row);
+    });
+}
+
+home();
+</script>
+</body>
+</html>
