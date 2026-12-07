@@ -179,6 +179,34 @@ footer {
     header { gap: 15px; }
 }
 </style>
+
+<style>
+:root{--primary:#84976c;--dark:#304b37;--cream:#f7f5ed;--accent:#b86d32}
+body{color:#29382c;line-height:1.7;background:radial-gradient(ellipse at top right,#e7ebdc,transparent 45%),var(--cream)}
+header{background:#faf9f2ed;backdrop-filter:blur(18px);border-bottom:1px solid #dce1d3;padding:19px 7%;gap:20px}
+.logo{font-family:Georgia,"Noto Serif TC",serif;letter-spacing:2px;font-size:25px}
+.logo:after{content:"KUO'S POMELO";display:block;font:10px Arial;letter-spacing:4px;color:#74836a}
+nav{gap:8px 22px}nav a{font-size:14px;padding:6px 0;border-bottom:2px solid transparent}nav a:hover{border-color:var(--primary)}
+.hero{position:relative;overflow:hidden;min-height:610px;align-items:flex-start;text-align:left;padding:70px 8%;background:radial-gradient(circle at 78% 40%,#b4c18b44,transparent 45%),linear-gradient(115deg,#203b2c,#526c43);isolation:isolate}
+.hero:after{content:"";position:absolute;z-index:-1;right:5%;top:8%;width:46%;height:84%;background:url('pomelo-art.svg') center/contain no-repeat;opacity:.96}
+.hero h1{max-width:55%;font-family:Georgia,"Noto Serif TC",serif;font-weight:700;line-height:1.25;letter-spacing:5px;margin:22px 0;font-size:clamp(38px,5.4vw,76px)}
+.hero p{max-width:48%;letter-spacing:2px;color:#e4e9d7}.hero p:first-child{font-size:12px;letter-spacing:4px;text-transform:uppercase}
+button{border-radius:8px;font-weight:700;letter-spacing:.5px;box-shadow:0 5px 12px #304b3715}button:hover{background:#526c43;box-shadow:0 8px 20px #304b3726}button:focus-visible,nav a:focus-visible{outline:3px solid #bd9656;outline-offset:4px}
+.hero button{margin-top:22px;padding:17px 30px;background:#f4edce}
+.panel{border:1px solid #e2e5d9;border-radius:18px;padding:42px;box-shadow:0 20px 65px #304b3710;margin:64px auto;animation:rise .4s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.panel h2{font-family:Georgia,"Noto Serif TC",serif;font-size:30px;line-height:1.35;margin:0 0 24px}.panel h2:before{content:"KUO'S POMELO / MEMBER SERVICE";display:block;font:10px Arial;letter-spacing:2px;color:#81906f;margin-bottom:12px}
+.panel p{margin:14px 0}.panel:not(.product):not(.wide)>p{padding:12px 15px;background:#f7f8f3;border-radius:8px}
+label{font-size:13px;color:#52634b;margin-top:19px}input{background:#fafbf7;border-color:#dce2d5;padding:15px;border-radius:8px}input:focus{outline:2px solid #9aab83;outline-offset:1px}
+form button{margin-top:28px}.actions{gap:12px}.secondary{background:#6e7869}.danger{background:#a84e45}.danger:hover{background:#873c35}
+.message{border-left:3px solid #7c9a66}.error{border-left-color:#b94a48}
+.wide{max-width:1200px;width:92%;border-top:5px solid #84976c}.wide h2:before{content:"ADMINISTRATION / MEMBER DIRECTORY"}.wide>p:nth-of-type(2){display:inline-block;background:#e9efdf;padding:14px 24px;border-radius:10px;font-weight:bold;color:#304b37}
+.table-wrap{border:1px solid #e1e5da;border-radius:10px;margin-top:24px}table{margin:0;font-size:14px}th{background:#e9eee3;color:#304b37;font-size:12px;letter-spacing:1px}td{border-color:#edf0e8}tbody tr:nth-child(even){background:#fafbf8}tbody tr:hover{background:#f0f4e9}
+.product{max-width:920px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px 32px;text-align:left}.product h2:first-child{grid-column:1/-1;text-align:center}.product-icon{grid-column:1;grid-row:2/7;font-size:0;min-height:280px;background:#e9eddb url('pomelo-art.svg') center/contain no-repeat;border-radius:14px}.product h2:not(:first-child),.product p,.product .price,.product button{grid-column:2}.product .price{font-family:Georgia,serif}.product button{justify-self:start}
+footer{background:#233c2d;color:#dce6d3;padding:46px 20px;font-size:13px;letter-spacing:1px}
+@media(max-width:700px){header{padding:15px 5%}nav{gap:8px 14px}.hero{min-height:680px;justify-content:flex-start;padding:45px 6%}.hero h1,.hero p{max-width:100%}.hero:after{top:auto;bottom:0;right:8%;width:84%;height:44%}.hero button{margin-top:8px}.panel{margin:30px 12px;padding:24px}.wide{width:auto}.product{display:block;text-align:center}.product-icon{min-height:230px}.product button{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
 
