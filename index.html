@@ -5,202 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>郭媽媽文旦 | 會員管理系統</title>
-<style>
-:root {
-    --primary: #8DA47E;
-    --dark: #6D825E;
-    --cream: #FCFAF2;
-    --accent: #F26522;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-    margin: 0;
-    background: var(--cream);
-    font-family: "Microsoft JhengHei", sans-serif;
-    color: #333;
-    animation: fadeIn .7s ease;
-}
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-header {
-    background: white;
-    padding: 20px 8%;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    box-shadow: 0 2px 15px #0000000a;
-}
-.logo {
-    font-size: 26px;
-    font-weight: 900;
-    color: var(--dark);
-}
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-nav a {
-    color: #444;
-    text-decoration: none;
-    font-weight: bold;
-    cursor: pointer;
-}
-nav a:hover { color: var(--primary); }
-.hero {
-    min-height: 520px;
-    background: linear-gradient(135deg,#344c36bb,#82976cbb),
-                url('yuzu-tree.jpg') center/cover;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    color: white;
-    padding: 30px;
-}
-.hero h1 {
-    font-size: clamp(32px,6vw,60px);
-    letter-spacing: 5px;
-}
-button {
-    border: none;
-    border-radius: 25px;
-    background: var(--dark);
-    color: white;
-    padding: 13px 24px;
-    font-size: 15px;
-    cursor: pointer;
-    transition: .25s;
-}
-button:hover {
-    background: var(--primary);
-    transform: translateY(-2px);
-}
-.hero button {
-    background: white;
-    color: var(--dark);
-    font-weight: bold;
-}
-.panel {
-    max-width: 550px;
-    margin: 45px auto;
-    padding: 35px;
-    background: white;
-    border-radius: 24px;
-    box-shadow: 0 15px 40px #0000000c;
-}
-.wide { max-width: 1100px; }
-h2 { color: var(--dark); }
-label {
-    display: block;
-    margin: 12px 0 6px;
-    font-weight: bold;
-}
-input {
-    width: 100%;
-    border: 1px solid #ddd;
-    padding: 13px;
-    border-radius: 10px;
-    font-size: 16px;
-}
-input:focus {
-    outline: 2px solid var(--primary);
-}
-form button {
-    margin-top: 20px;
-    width: 100%;
-}
-.danger { background: #b94a48; }
-.secondary { background: #666; }
-.actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 20px;
-}
-.message {
-    padding: 12px;
-    margin-bottom: 15px;
-    background: #eaf3e5;
-    border-radius: 8px;
-    color: #365b30;
-}
-.error {
-    background: #fdeaea;
-    color: #b42318;
-}
-.table-wrap { overflow-x: auto; }
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-}
-th, td {
-    padding: 14px;
-    border-bottom: 1px solid #ddd;
-    text-align: left;
-    white-space: nowrap;
-}
-th {
-    background: var(--dark);
-    color: white;
-}
-td button {
-    padding: 8px 15px;
-    margin: 3px;
-}
-.product {
-    text-align: center;
-    padding: 30px;
-}
-.product-icon { font-size: 90px; }
-.price {
-    color: var(--accent);
-    font-size: 30px;
-    font-weight: bold;
-}
-footer {
-    background: #222;
-    color: white;
-    text-align: center;
-    padding: 35px;
-    margin-top: 60px;
-}
-@media(max-width:600px) {
-    .panel { margin: 20px 12px; padding: 22px; }
-    header { gap: 15px; }
-}
-</style>
+
+
 
 
 <style>
-:root{--primary:#76815d;--dark:#3d5036;--cream:#faf9f4;--accent:#a56435}
-body{background:var(--cream);color:#34382e;line-height:1.75;animation:none}
-header{position:relative;background:#fff;padding:24px 7%;border-bottom:1px solid #e0dfd5;box-shadow:none;gap:16px}
-.logo{font-family:"Microsoft JhengHei",serif;font-size:25px;letter-spacing:2px}
-nav{gap:10px 25px}nav a{font-size:15px;font-weight:500;padding:4px 0}nav a:hover{text-decoration:underline;color:var(--dark)}
-.hero{min-height:480px;display:grid;grid-template-columns:1fr 1fr;align-content:center;align-items:center;gap:32px;background:#eeeee2;color:#343e2c;padding:60px 9%;text-align:left}
-.hero h1{font-size:clamp(32px,4vw,54px);line-height:1.35;letter-spacing:3px;margin:12px 0 18px;font-weight:700}
-.hero p{margin:0 0 16px}.hero .eyebrow{font-size:13px;letter-spacing:2px;color:#697353}
-.hero-art{width:100%;max-height:360px;object-fit:contain}
-.hero button{background:var(--dark);color:#fff;margin-top:10px;font-weight:500}
-button{border-radius:4px;box-shadow:none;font-weight:500;transition:background .15s}button:hover{transform:none;background:#596b49;box-shadow:none}
-.panel{border:1px solid #e0dfd5;border-radius:5px;box-shadow:none;padding:32px;margin:48px auto}
-h2{font-size:27px;letter-spacing:1px}label{font-size:14px;font-weight:500}input{border-radius:4px;background:white;border-color:#d6d8cc}input:focus{outline:2px solid #8b9977}
-.actions{gap:10px}.secondary{background:#72766d}.danger{background:#a24c42}.danger:hover{background:#843d35}
-.message{border-radius:3px}.wide{width:92%;max-width:1150px}.wide>p:nth-of-type(2){font-weight:700;color:var(--dark)}
-.table-wrap{border:1px solid #dedfd5}table{margin:0}th{background:#efefe7;color:#384331}td{font-size:14px}tbody tr:hover{background:#f7f7f0}
-.product{max-width:980px;background:transparent;border:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;text-align:left;align-items:center}.product h2:first-child{grid-column:1/-1;border-bottom:1px solid #d8d9ce;padding-bottom:14px;margin:0 0 12px}.product-icon{font-size:0;grid-row:2/7;min-height:260px;background:#eeeee2 url('pomelo-art.svg') center/contain no-repeat}.product h2:not(:first-child),.product p,.product .price,.product button{grid-column:2;margin:0}.product button{justify-self:start}.price{font-size:25px;font-weight:500}
-footer{margin-top:40px;background:#424c38;color:#f5f4e9;padding:28px;font-size:13px}footer p{margin:4px}
-@media(max-width:700px){header{padding:16px 5%}nav{gap:8px 14px}.hero{grid-template-columns:1fr;padding:35px 6%;gap:20px}.hero-art{max-height:230px}.panel{margin:24px 12px;padding:22px}.wide{width:auto}.product{display:block}.product-icon{margin:15px 0;min-height:220px}.product button{margin-top:15px}}
+:root{color-scheme:dark;--primary:#003734;--dark:#edfffe;--cream:#012624;--accent:#fde9ff;--muted:#bbc7c6;--deep:#011d1c;--line:rgba(237,255,254,.13);--aurora:linear-gradient(90deg,#cbfffc,#edfffe 26.25%,#fffdfa 47.57%,#fad1ff 88.96%)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--muted);font:400 16px/1.4 Matter,Inter,"Microsoft JhengHei",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}header{max-width:1440px;width:100%;margin:auto;padding:24px 5%;min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line)}.logo{font-size:24px;color:white;font-weight:500;letter-spacing:-.02em;white-space:nowrap}nav{display:flex;flex-wrap:wrap;gap:16px 24px}nav a{color:var(--muted);font-size:14px;text-decoration:none;cursor:pointer}nav a:hover,nav a:focus-visible{color:white;text-decoration:underline}main{flex:1}h1,h2,h3{font-weight:500;color:white;margin:0 0 20px}h2{font-size:36px;line-height:1.12;letter-spacing:-.025em}h3{font-size:24px}p{margin:0 0 20px}button{font:400 14px/1.43 Arial,"Microsoft JhengHei",sans-serif;color:white;background:#003734;border:1px solid var(--line);border-radius:6px;padding:14px 22px;cursor:pointer;transition:background .2s,color .2s}button:hover{background:#07514b}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #cbfffc;outline-offset:4px}.hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(760px,85vh);display:grid;place-items:center;text-align:center;padding:120px 24px}.hero-content{z-index:1;max-width:760px}.hero h1{font-size:clamp(44px,6.5vw,96px);line-height:1.05;letter-spacing:-.04em;margin:24px 0}.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--muted)}.hero p:not(.eyebrow){color:#edfffe;font-size:17px;line-height:1.6}.hero button:first-of-type,form button{background:var(--aurora);color:#012624;border:0;padding:20px 26px}.hero button{margin:12px 6px 0}.hero button:first-of-type:hover,form button:hover{background:#cbfffc}.orb{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.58;pointer-events:none}.panel{width:min(550px,calc(100% - 40px));margin:68px auto;padding:40px;background:#003734;border-radius:16px}.wide{width:min(1200px,calc(100% - 40px))}.wide>p:nth-of-type(2){color:var(--accent);font-size:24px;font-weight:500}label{display:block;font-size:14px;color:#edfffe;margin:20px 0 8px}input{width:100%;border:1px solid var(--line);background:#011d1c;color:white;padding:14px;border-radius:6px;font:inherit}input::placeholder{color:#a3b4b2}form button{width:100%;margin-top:28px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.secondary{background:#011d1c}.danger{background:#003734;border-color:#bbc7c6;color:#edfffe}.danger:hover{background:#011d1c}.message{padding:16px;background:#011d1c;border-left:3px solid #bbc7c6;border-radius:6px;margin-bottom:20px;color:#edfffe}.error{border-left-style:double}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:6px;margin-top:24px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:16px;white-space:nowrap;border-bottom:1px solid var(--line)}th{background:#011d1c;color:#edfffe;font-weight:500}td button{padding:8px 12px;margin:3px}tbody tr:hover{background:#011d1c}.product{width:min(1050px,calc(100% - 40px));display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;align-items:center;padding:48px}.product h2:first-child{grid-column:1/-1}.product-icon{grid-column:1;grid-row:2/7;font-size:0;min-height:240px;background:#011d1c;border-radius:16px;position:relative;overflow:hidden}.product-icon .orb{z-index:0;opacity:1}.product h2:not(:first-child),.product p,.product .price,.product button{grid-column:2;margin:0}.product button{justify-self:start}.price{font-size:36px;color:var(--accent);font-weight:500;letter-spacing:-.04em}footer{background:#011d1c;padding:80px 24px;text-align:center;color:var(--muted);font-size:13px}footer p{margin:8px}#showPassword{padding:6px 10px;margin-left:8px}@media(max-width:700px){header{flex-direction:column;align-items:flex-start;padding:20px}nav{gap:12px}.hero{min-height:560px;padding:80px 20px}.panel{padding:24px;margin:40px auto}.product{display:block}.product-icon{margin:20px 0}.product p,.product button{margin-top:16px}h2{font-size:28px}footer{padding:48px 20px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none}}
 </style>
 </head>
 <body>
@@ -299,9 +110,32 @@ function menu() {
     }
 }
 
+
+// Decorative particle orb; no external resources.
+let orbFrame=0;
+function drawOrbs(){
+ cancelAnimationFrame(orbFrame);
+ const canvases=[...document.querySelectorAll('canvas.orb')];
+ if(!canvases.length)return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const points=Array.from({length:2400},(_,i)=>{const y=1-2*(i+.5)/2400;const a=i*2.39996323;const rr=Math.sqrt(1-y*y);return [rr*Math.cos(a),y,rr*Math.sin(a)]});
+ function frame(t){
+ for(const cv of canvases){
+ const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,2);if(!w||!h)continue;
+ if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+ const ctx=cv.getContext('2d');if(!ctx)continue;ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+ const a=reduced?0:t*.00013,cs=Math.cos(a),sn=Math.sin(a),r=Math.min(w,h)*.43;
+ for(const [x,y,z] of points){const xx=x*cs+z*sn,zz=-x*sn+z*cs;const k=1+.12*zz;const px=w/2+xx*r*k,py=h/2+y*r*k;ctx.fillStyle=zz>.45?'rgba(253,233,255,'+(.18+.55*zz)+')':'rgba(160,244,234,'+(.15+.28*(zz+1))+')';ctx.beginPath();ctx.arc(px,py,.55+(.5*(zz+1)),0,Math.PI*2);ctx.fill()}
+ }
+ if(!reduced)orbFrame=requestAnimationFrame(frame);
+ }
+ orbFrame=requestAnimationFrame(frame);
+}
+
 function render(html) {
     menu();
     app.innerHTML = html;
+    drawOrbs();
     window.scrollTo(0,0);
 }
 
@@ -320,20 +154,11 @@ function notify(text, error = true) {
 
 function home() {
     render(`
-        <section class="hero">
-            <div>
-                <p class="eyebrow">郭媽媽文旦・2026</p>
-                <h1>好好種一顆文旦。</h1>
-                <p>老欉文旦，草生栽培。<br>把當季的好味道帶回家。</p>
-                <button onclick="memberEntry()">會員中心</button>
-                <button class="secondary" onclick="products()">看看文旦</button>
-            </div>
-            <img class="hero-art" src="pomelo-art.svg" alt="文旦插畫">
-        </section>
+        <section class="hero"><canvas class="orb" aria-hidden="true"></canvas><div class="hero-content"><p class="eyebrow">KUO'S POMELO / 2026</p><h1>自然與科技。<br>一顆好文旦。</h1><p>老欉文旦・草生栽培・智慧農業</p><button onclick="memberEntry()">進入會員中心　↗</button><button class="secondary" onclick="products()">產品介紹</button></div></section>
 
         <section class="panel product">
             <h2>本季精選</h2>
-            <div class="product-icon">🍐</div>
+            <div class="product-icon"><canvas class="orb" aria-hidden="true"></canvas></div>
             <h2>老欉特選文旦</h2>
             <p>以草生栽培搭配智慧農業技術，照顧每一顆文旦。</p>
             <div class="price">NT$ 880</div>
@@ -346,7 +171,7 @@ function products() {
     render(`
         <section class="panel product">
             <h2>郭媽媽老欉特選文旦</h2>
-            <div class="product-icon">🍐</div>
+            <div class="product-icon"><canvas class="orb" aria-hidden="true"></canvas></div>
             <p>以草生栽培及智慧農業技術，
                提供優質文旦。</p>
             <div class="price">NT$ 880</div>
